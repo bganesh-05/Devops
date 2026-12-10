@@ -1,0 +1,12 @@
+@'
+
+# Java build files
+target/
+**/target/
+
+# Terraform files
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+'@ | Add-Content .gitignore

@@ -1,0 +1,98 @@
+KUBERNETES CONTAINER ORCHESTRATION AND SCALING
+================================================
+
+STEP 1: CHECK KUBERNETES
+-----------------------
+kubectl get nodes
+:: Check whether Kubernetes node is Ready
+
+
+STEP 2: CHECK METRICS SERVER
+----------------------------
+kubectl get pods -n kube-system
+:: Check Metrics Server status
+
+kubectl top nodes
+:: Display CPU and memory usage
+
+
+STEP 3: CREATE DEPLOYMENT
+-------------------------
+kubectl create deployment myapp --image=nginx:latest
+:: Create deployment using Nginx image
+
+kubectl get pods
+:: Check application pod status
+
+
+STEP 4: SET CPU AND MEMORY
+--------------------------
+kubectl set resources deployment myapp --requests=cpu=100m,memory=128Mi --limits=cpu=500m,memory=256Mi
+:: Set CPU and memory requests and limits
+
+
+STEP 5: CREATE SERVICE
+----------------------
+kubectl expose deployment myapp --type=NodePort --port=80 --target-port=80
+:: Expose application using NodePort service
+
+kubectl get services
+:: Display available services
+
+
+STEP 6: CONFIGURE AUTOMATIC SCALING
+-----------------------------------
+kubectl autoscale deployment myapp --cpu=50% --min=1 --max=5
+:: Set minimum 1 pod, maximum 5 pods and CPU target 50%
+
+kubectl get hpa
+:: Check Horizontal Pod Autoscaler
+
+
+STEP 7: GENERATE LOAD
+---------------------
+kubectl run -it --rm load-generator --image=busybox:1.36 --restart=Never -- /bin/sh
+:: Start load generator container
+
+Inside the container, execute:
+
+while true; do wget -q -O- http://myapp; done
+:: Send continuous requests to the application
+
+
+STEP 8: MONITOR AUTOMATIC SCALING
+---------------------------------
+kubectl get pods -w
+:: Monitor pod creation and deletion
+
+kubectl top pods
+:: Display CPU and memory usage
+
+kubectl get hpa -w
+:: Monitor automatic scaling
+
+
+STEP 9: STOP LOAD
+-----------------
+Press CTRL + C
+:: Stop continuous load generation
+
+
+STEP 10: DELETE ALL RESOURCES
+------------------------------
+kubectl delete pod load-generator --ignore-not-found
+:: Delete load generator
+
+kubectl delete service myapp --ignore-not-found
+:: Delete service
+
+kubectl delete deployment myapp --ignore-not-found
+:: Delete deployment
+
+kubectl delete hpa myapp --ignore-not-found
+:: Delete autoscaler
+
+
+================================================
+END OF KUBERNETES EXPERIMENT
+================================================

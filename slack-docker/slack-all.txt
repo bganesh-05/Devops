@@ -1,0 +1,327 @@
+SLACK + DOCKER NOTIFIER - LAB EXPERIMENT
+
+AIM:
+To receive a Slack message whenever a Docker container stops.
+
+REQUIREMENTS:
+1. Docker Desktop
+2. Slack Account
+3. PowerShell
+4. Internet Connection
+
+
+==================================================
+PART 1: SLACK SETUP (ONE TIME)
+==================================================
+
+1. Open Slack.
+2. Create a new channel named docker-alerts.
+3. Open https://api.slack.com/apps
+4. Click Create New App.
+5. Select Paste an app manifest.
+6. Select your workspace.
+7. Choose YAML tab.
+8. Paste the following manifest:
+
+SLACK APP MANIFEST:
+
+display_information:
+  name: Docker Notifier
+
+features:
+  bot_user:
+    display_name: Docker Notifier
+    always_online: false
+
+oauth_config:
+  scopes:
+    bot:
+      - incoming-webhook
+
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
+
+9. Click Next and Create.
+10. Click Go to App Settings.
+11. Open Incoming Webhooks.
+12. Turn ON Incoming Webhooks.
+13. Click Add New Webhook to Workspace.
+14. Select #docker-alerts.
+15. Click Allow.
+16. Copy the Webhook URL.
+
+Example:
+https://hooks.slack.com/services/TXXX/BXXX/XXXXXXXX
+
+TEST SLACK:
+
+curl.exe --json '{"text":"Slack Docker Test Successful"}' PASTE_YOUR_WEBHOOK_URL
+
+
+==================================================
+PART 2: CREATE PROJECT FOLDER
+==================================================
+
+1. Open Desktop.
+2. Create a folder named:
+
+slack-docker
+
+3. Create the following THREE files inside it:
+
+slack-docker/
+    |
+    |--- Dockerfile
+    |
+    |--- docker-compose.yml
+    |
+    |--- .env
+
+
+==================================================
+PART 3: CREATE THREE FILES
+==================================================
+
+FILE 1: Dockerfile
+
+Open Notepad and paste:
+
+FROM docker:cli
+
+RUN apk add --no-cache curl
+
+Save the file as:
+
+Dockerfile
+
+Save as type: All Files
+
+
+--------------------------------------------------
+
+FILE 2: docker-compose.yml
+
+Open Notepad and paste:
+
+services:
+  notifier:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: >
+      sh -c 'docker events --filter event=die
+      --format "{{.Actor.Attributes.name}} stopped" |
+      while read m; do
+        curl --silent --show-error --json "{\"text\":\"$$m\"}" "$$SLACK_WEBHOOK_URL"
+      done'
+
+Save the file as:
+
+docker-compose.yml
+
+Save as type: All Files
+
+
+--------------------------------------------------
+
+FILE 3: .env
+
+Open Notepad and paste:
+
+SLACK_WEBHOOK_URL=https://hooks.slack.com/services/XXX/YYY/ZZZ
+
+IMPORTANT:
+Replace the example URL with your actual Slack Webhook URL.
+
+Save the file as:
+
+.env
+
+Save as type: All Files
+
+Do not add spaces or quotation marks.
+
+
+==================================================
+PART 4: RUN THE PROJECT
+==================================================
+
+STEP 1: Open Docker Desktop.
+
+STEP 2: Wait until Docker Engine shows Running.
+
+STEP 3: Open the slack-docker folder.
+
+STEP 4: Click the address bar and type:
+
+powershell
+
+Press Enter.
+
+STEP 5: Check the files:
+
+dir
+
+Expected files:
+
+Dockerfile
+docker-compose.yml
+.env
+
+STEP 6: Build and start the notifier:
+
+docker compose up --build
+
+Keep this terminal running.
+
+
+==================================================
+PART 5: TEST DOCKER NOTIFICATIONS
+==================================================
+
+Open a SECOND PowerShell terminal.
+
+TEST 1: BASIC CONTAINER
+
+docker run --rm --name test busybox echo hi
+
+Expected Slack message:
+
+test stopped
+
+
+TEST 2: HELLO CONTAINER
+
+docker run --rm --name hello busybox echo hi
+
+Expected Slack message:
+
+hello stopped
+
+
+TEST 3: WEBSERVER CONTAINER
+
+docker run --rm --name webserver busybox echo hi
+
+Expected Slack message:
+
+webserver stopped
+
+
+TEST 4: BACKGROUND CONTAINER
+
+Start container:
+
+docker run -d --name myapp busybox sleep 300
+
+Stop container:
+
+docker stop myapp
+
+Expected Slack message:
+
+myapp stopped
+
+
+==================================================
+PART 6: SEND CUSTOM SLACK MESSAGE
+==================================================
+
+Run:
+
+curl.exe --json '{"text":"Lab demo successful"}' PASTE_YOUR_WEBHOOK_URL
+
+Expected Slack message:
+
+Lab demo successful
+
+
+==================================================
+PART 7: STOP THE PROJECT
+==================================================
+
+Go to the FIRST PowerShell terminal.
+
+Press:
+
+CTRL + C
+
+Then execute:
+
+docker compose down
+
+The notifier service will stop.
+
+
+==================================================
+PART 8: IMPORTANT DOCKER COMMANDS
+==================================================
+
+1. Check Docker version:
+
+docker version
+
+2. Check running containers:
+
+docker ps
+
+3. Check all containers:
+
+docker ps -a
+
+4. Build notifier:
+
+docker compose build
+
+5. Start notifier:
+
+docker compose up --build
+
+6. Stop notifier:
+
+docker compose down
+
+7. View notifier logs:
+
+docker compose logs -f
+
+8. Stop a container:
+
+docker stop myapp
+
+9. Remove a container:
+
+docker rm myapp
+
+
+==================================================
+PART 9: IMPORTANT NOTE
+==================================================
+
+Whenever you edit the .env file, restart the project:
+
+docker compose down
+
+docker compose up --build
+
+Do not use the Docker Desktop Play button to reload
+changed environment variables.
+
+
+==================================================
+RESULT
+==================================================
+
+Successfully configured Slack + Docker Notifier.
+
+Whenever a Docker container stops, the Docker
+notifier automatically sends a notification to the
+Slack #docker-alerts channel.
+
+==================================================
+END OF EXPERIMENT
+==================================================

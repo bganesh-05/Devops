@@ -1,0 +1,175 @@
+
+EXPERIMENT: IMPLEMENT RESTFUL APIs USING POSTMAN
+
+AIM:
+To implement RESTful APIs using Postman by sending HTTP requests (GET, POST, PUT, and DELETE) and validating the responses.
+
+REQUIREMENTS:
+1. Postman
+2. Internet connection
+3. JSONPlaceholder API
+
+API URL:
+https://jsonplaceholder.typicode.com/
+
+STEP 1: OPEN POSTMAN
+1. Open Postman.
+2. Sign in if required.
+3. Click New Request.
+4. Select HTTP Request.
+
+STEP 2: PERFORM GET REQUEST
+
+Purpose: To retrieve data from the server.
+
+Method: GET
+
+URL:
+https://jsonplaceholder.typicode.com/posts/1
+
+Procedure:
+1. Select GET method.
+2. Enter the URL.
+3. Click Send.
+4. Observe the response.
+
+Expected Status Code: 200 OK
+
+Expected Response:
+{
+  "userId": 1,
+  "id": 1,
+  "title": "sunt aut facere repellat provident",
+  "body": "..."
+}
+
+STEP 3: PERFORM POST REQUEST
+
+Purpose: To create new data on the server.
+
+Method: POST
+
+URL:
+https://jsonplaceholder.typicode.com/posts
+
+Procedure:
+1. Select POST method.
+2. Enter the URL.
+3. Click Body.
+4. Select raw.
+5. Choose JSON.
+6. Enter the following data.
+
+Request Body:
+{
+  "title": "My First API",
+  "body": "Testing REST API using Postman",
+  "userId": 1
+}
+
+7. Click Send.
+8. Observe the response.
+
+Expected Status Code: 201 Created
+
+Expected Response:
+{
+  "title": "My First API",
+  "body": "Testing REST API using Postman",
+  "userId": 1,
+  "id": 101
+}
+
+STEP 4: PERFORM PUT REQUEST
+
+Purpose: To update existing data on the server.
+
+Method: PUT
+
+URL:
+https://jsonplaceholder.typicode.com/posts/1
+
+Procedure:
+1. Select PUT method.
+2. Enter the URL.
+3. Click Body.
+4. Select raw.
+5. Choose JSON.
+6. Enter the following data.
+
+Request Body:
+{
+  "id": 1,
+  "title": "Updated API Title",
+  "body": "Updated using PUT request",
+  "userId": 1
+}
+
+7. Click Send.
+8. Observe the response.
+
+Expected Status Code: 200 OK
+
+STEP 5: PERFORM DELETE REQUEST
+
+Purpose: To delete existing data from the server.
+
+Method: DELETE
+
+URL:
+https://jsonplaceholder.typicode.com/posts/1
+
+Procedure:
+1. Select DELETE method.
+2. Enter the URL.
+3. Click Send.
+4. Observe the response.
+
+Expected Status Code: 200 OK
+
+Expected Response:
+{}
+
+STEP 6: VALIDATE API RESPONSES
+
+Check the following status codes:
+
+GET     - 200 OK
+POST    - 201 Created
+PUT     - 200 OK
+DELETE  - 200 OK
+
+STEP 7: TEST INVALID LOGIN
+
+Purpose: To test login API with incorrect credentials.
+
+Method: POST
+
+Example URL:
+https://yourwebsite.com/api/login
+
+Request Body:
+{
+  "username": "wronguser",
+  "password": "wrong123"
+}
+
+Expected Result:
+The API should return an appropriate error message for invalid login credentials.
+
+STEP 8: TEST MISSING FIELDS
+
+Request Body:
+{
+  "username": "admin"
+}
+
+Expected Result:
+The API should return a validation error because the password is missing.
+
+RESULT:
+
+RESTful APIs were successfully tested using Postman by sending GET, POST, PUT, and DELETE HTTP requests and validating the server responses and status codes.
+
+NOTE:
+JSONPlaceholder is a fake testing API. POST, PUT, and DELETE operations are simulated and do not permanently modify the database.
